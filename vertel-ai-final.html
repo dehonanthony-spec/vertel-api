@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vertel AI — Étude de Marché Professionnelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#05050f; --bg2:#09091a; --surface:#0e0e24; --card:#12122e;
+  --border:#1e1e4a; --border2:#2a2a5e; --text:#e8e8f8; --sub:#8888b0;
+  --muted:#4a4a70; --blue:#4338ca; --violet:#7c3aed; --cyan:#0891b2;
+  --grad:linear-gradient(135deg,#4338ca,#7c3aed);
+  --glow:0 0 40px rgba(124,58,237,.25);
+  --green:#059669; --gold:#f59e0b;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:.5}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 75% 20%,rgba(124,58,237,.07) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 30% at 15% 70%,rgba(67,56,202,.06) 0%,transparent 60%)}
+
+/* ── HEADER ── */
+.site-header{position:relative;z-index:10;padding:14px 40px;background:rgba(9,9,26,.85);
+  backdrop-filter:blur(20px);border-bottom:1px solid rgba(124,58,237,.15);
+  display:flex;align-items:center;justify-content:space-between}
+.vertel-brand{display:flex;align-items:center;gap:12px}
+.vertel-logo{width:38px;height:38px;border-radius:10px;background:var(--grad);display:flex;
+  align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:900;
+  font-size:17px;color:#fff;box-shadow:0 0 20px rgba(124,58,237,.4)}
+.vertel-name{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;
+  background:linear-gradient(135deg,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.powered-badge{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;
+  border:1px solid var(--border2);border-radius:20px;padding:4px 12px;background:rgba(124,58,237,.06)}
+.powered-badge span{color:#7c71f0;font-weight:600}
+
+/* ── HERO ── */
+.hero{position:relative;z-index:1;text-align:center;padding:52px 24px 36px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.1);
+  border:1px solid rgba(124,58,237,.25);border-radius:50px;padding:6px 18px;margin-bottom:22px;
+  font-size:12px;font-weight:600;color:#a78bfa;letter-spacing:.5px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(26px,5vw,46px);
+  line-height:1.1;letter-spacing:-1.5px;margin-bottom:14px}
+.hero h1 .grad{background:linear-gradient(135deg,#a78bfa 0%,#38bdf8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:15px;color:var(--sub);max-width:520px;margin:0 auto;line-height:1.7}
+
+/* ── FORM ── */
+.main-wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 24px 80px}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:36px 40px;box-shadow:var(--glow);position:relative;overflow:hidden}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px}
+.field input,.field select,.field textarea{background:var(--card);border:1px solid var(--border2);
+  border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;
+  padding:11px 15px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+.field textarea{resize:vertical;min-height:80px}
+.field select option{background:#12122e}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 15px;border-radius:8px;font-size:13px;cursor:pointer;background:var(--card);
+  border:1px solid var(--border2);color:var(--sub);font-weight:500;transition:all .2s;font-family:'DM Sans',sans-serif}
+.chip.active{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(67,56,202,.2));
+  border-color:#7c3aed;color:#c4b5fd;font-weight:700;box-shadow:0 0 12px rgba(124,58,237,.2)}
+.section-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--sub);
+  text-transform:uppercase;letter-spacing:1.5px;margin:28px 0 16px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.btn-generate{width:100%;margin-top:28px;padding:16px 24px;border-radius:12px;
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:800;background:var(--grad);
+  color:#fff;border:none;cursor:pointer;letter-spacing:.5px;transition:all .3s;
+  box-shadow:0 0 30px rgba(124,58,237,.35)}
+.btn-generate:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(124,58,237,.5)}
+.btn-generate:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ── ANIMATION CALCUL ── */
+#computing-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(5,5,15,.97);
+  backdrop-filter:blur(10px);flex-direction:column;align-items:center;justify-content:center}
+#computing-overlay.active{display:flex}
+.computing-inner{text-align:center;max-width:520px;padding:0 24px}
+.orb-container{position:relative;width:120px;height:120px;margin:0 auto 36px}
+.orb-ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;animation:spin-ring 2s linear infinite}
+.orb-ring-1{border-top-color:#7c3aed;border-right-color:rgba(124,58,237,.2);animation-duration:1.8s}
+.orb-ring-2{inset:10px;border-bottom-color:#4338ca;border-left-color:rgba(67,56,202,.2);animation-duration:2.4s;animation-direction:reverse}
+.orb-ring-3{inset:22px;border-top-color:#0891b2;border-right-color:rgba(8,145,178,.2);animation-duration:1.4s}
+.orb-core{position:absolute;inset:38px;border-radius:50%;background:radial-gradient(circle,#7c3aed,#4338ca);
+  box-shadow:0 0 30px rgba(124,58,237,.8);animation:pulse-core 1.5s ease-in-out infinite;
+  display:flex;align-items:center;justify-content:center;font-size:18px}
+@keyframes spin-ring{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse-core{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.computing-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:8px}
+.computing-subtitle{font-size:14px;color:var(--sub);margin-bottom:10px}
+.computing-project{font-size:13px;color:#a78bfa;font-weight:600;margin-bottom:28px}
+.compute-bar-wrap{background:var(--card);border:1px solid var(--border2);border-radius:8px;height:6px;overflow:hidden;margin-bottom:20px}
+.compute-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#4338ca,#7c3aed,#0891b2);border-radius:8px;transition:width .5s ease}
+.compute-steps{text-align:left;display:flex;flex-direction:column;gap:8px}
+.compute-step{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);transition:color .3s}
+.compute-step.done{color:#34d399}
+.compute-step.active{color:var(--text)}
+.step-icon{width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;background:var(--border)}
+.compute-step.done .step-icon{background:rgba(52,211,153,.15);color:#34d399}
+.compute-step.active .step-icon{background:rgba(124,58,237,.2);border:1px solid #7c3aed;color:#a78bfa;animation:pulse-step .8s ease-in-out infinite}
+@keyframes pulse-step{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── PAYWALL (avant paiement) ── */
+#paywall-section{display:none;position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 24px 40px}
+#paywall-section.active{display:block}
+.paywall-card{background:var(--surface);border:1px solid rgba(124,58,237,.2);border-radius:20px;
+  overflow:hidden;box-shadow:0 0 60px rgba(124,58,237,.15);position:relative}
+.paywall-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+.paywall-header{padding:28px 32px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.success-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,.1);
+  border:1px solid rgba(52,211,153,.25);border-radius:50px;padding:6px 16px;font-size:13px;font-weight:700;color:#34d399}
+.success-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:pulse-green 1.5s ease-in-out infinite}
+@keyframes pulse-green{0%,100%{transform:scale(1)}50%{transform:scale(1.4);opacity:.6}}
+.paywall-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;color:#fff;padding:14px 32px 4px}
+.paywall-meta{padding:0 32px 20px;font-size:13px;color:var(--muted)}
+.preview-blur-wrap{position:relative;overflow:hidden;margin:0 24px;border-radius:12px;border:1px solid var(--border)}
+.preview-blur-content{filter:blur(6px);user-select:none;pointer-events:none;padding:20px 24px;background:var(--card)}
+.preview-blur-content h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#818cf8;margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.preview-blur-content h3:first-child{margin-top:0}
+.preview-blur-content p{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:6px}
+.preview-blur-content table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.preview-blur-content th{background:#1e1e4a;color:#818cf8;padding:6px 10px;text-align:left}
+.preview-blur-content td{padding:5px 10px;border-bottom:1px solid var(--border);color:var(--sub)}
+.preview-blur-overlay{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(14,14,36,0) 0%,rgba(14,14,36,.6) 40%,rgba(14,14,36,.97) 80%,rgba(14,14,36,1) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:28px;gap:8px}
+.lock-msg{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff}
+.lock-sub{font-size:13px;color:var(--sub)}
+
+/* ── PLANS ── */
+.plans-section{padding:28px 32px 36px}
+.plans-divider{text-align:center;font-size:12px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1.5px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.plans-divider::before,.plans-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.plan-btn{display:flex;flex-direction:column;padding:22px 20px;border-radius:16px;
+  text-decoration:none;border:1px solid var(--border2);background:var(--card);
+  cursor:pointer;transition:all .25s;position:relative;overflow:hidden;text-align:left;min-width:0}
+.plan-btn:hover{transform:translateY(-3px)}
+.plan-btn.starter{border-color:rgba(8,145,178,.3)}
+.plan-btn.starter:hover{border-color:#0891b2;box-shadow:0 8px 30px rgba(8,145,178,.2)}
+.plan-btn.pro{border-color:rgba(124,58,237,.4);background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(67,56,202,.05))}
+.plan-btn.pro:hover{border-color:#7c3aed;box-shadow:0 8px 30px rgba(124,58,237,.25)}
+.plan-btn.cci{border-color:rgba(245,158,11,.2)}
+.plan-btn.cci:hover{border-color:var(--gold);box-shadow:0 8px 30px rgba(245,158,11,.15)}
+.plan-btn.cabinet{border-color:rgba(52,211,153,.2)}
+.plan-btn.cabinet:hover{border-color:#34d399;box-shadow:0 8px 30px rgba(52,211,153,.15)}
+.plan-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  padding:4px 12px;border-radius:20px;margin-bottom:12px;width:fit-content;white-space:nowrap}
+.starter .plan-badge{background:rgba(8,145,178,.15);color:#38bdf8}
+.pro .plan-badge{background:rgba(124,58,237,.2);color:#c4b5fd}
+.cci .plan-badge{background:rgba(245,158,11,.15);color:#fbbf24}
+.cabinet .plan-badge{background:rgba(52,211,153,.15);color:#34d399}
+.plan-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#fff;margin-bottom:8px;line-height:1.3}
+.plan-price{font-family:'Syne',sans-serif;font-size:26px;font-weight:900;margin-bottom:8px;white-space:nowrap;display:flex;align-items:baseline;gap:3px}
+.starter .plan-price{color:#38bdf8}
+.pro .plan-price{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cci .plan-price{color:#fbbf24}
+.cabinet .plan-price{color:#34d399}
+.plan-period{font-size:13px;font-weight:500;color:var(--muted)}
+.plan-desc{font-size:12px;color:var(--muted);line-height:1.6;padding-right:20px}
+.plan-arrow{position:absolute;right:14px;bottom:18px;font-size:16px;color:var(--border2);transition:all .25s}
+.plan-btn:hover .plan-arrow{color:var(--text);transform:translateX(3px)}
+.recommended-tag{position:absolute;top:-1px;right:12px;background:var(--grad);color:#fff;
+  font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  padding:4px 12px;border-radius:0 0 10px 10px;white-space:nowrap}
+.plans-footer{text-align:center;font-size:12px;color:var(--muted);display:flex;
+  align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.plans-footer span{color:var(--sub)}
+.btn-restart{display:block;text-align:center;margin-top:16px;font-size:13px;color:var(--muted);
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.btn-restart:hover{color:var(--sub)}
+
+/* ── GÉNÉRATION POST-PAIEMENT ── */
+#generating-section{display:none;position:fixed;inset:0;z-index:300;background:rgba(5,5,15,.98);
+  backdrop-filter:blur(12px);flex-direction:column;align-items:center;justify-content:center;padding:24px}
+#generating-section.active{display:flex}
+.generating-inner{text-align:center;max-width:560px}
+.generating-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:900;color:#fff;margin-bottom:10px}
+.generating-sub{font-size:14px;color:var(--sub);margin-bottom:8px}
+.generating-project{font-size:14px;color:#a78bfa;font-weight:700;margin-bottom:32px}
+.gen-bar-wrap{background:var(--card);border:1px solid var(--border2);border-radius:8px;height:8px;overflow:hidden;margin-bottom:12px}
+.gen-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#4338ca,#7c3aed,#0891b2);border-radius:8px;transition:width .8s ease}
+.gen-bar-fill.indeterminate{animation:gen-progress 2s ease-in-out infinite}
+@keyframes gen-progress{0%{width:0%;margin-left:0}50%{width:60%;margin-left:20%}100%{width:0%;margin-left:100%}}
+.gen-status{font-size:13px;color:var(--muted);margin-bottom:28px;min-height:20px}
+
+/* ── RAPPORT COMPLET ── */
+#report-section{display:none;position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 24px 80px}
+#report-section.active{display:block}
+.report-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;box-shadow:var(--glow)}
+.report-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px}
+.report-title-block h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:900;color:#fff;margin-bottom:4px}
+.report-title-block p{font-size:13px;color:var(--muted)}
+.report-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-action{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.btn-action.primary{background:var(--grad);color:#fff;box-shadow:0 0 20px rgba(124,58,237,.3)}
+.btn-action.primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-action.ghost{background:transparent;color:var(--sub);border:1px solid var(--border2)}
+.btn-action.ghost:hover{color:var(--text);border-color:#7c3aed}
+.report-body h2{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#818cf8;
+  margin:32px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px}
+.report-body h2:first-child{margin-top:0}
+.report-body h2::before{content:'';width:4px;height:22px;background:var(--grad);border-radius:2px;flex-shrink:0}
+.report-body h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#0891b2;margin:18px 0 8px}
+.report-body p{font-size:14px;color:#cbd5e1;line-height:1.8;margin-bottom:8px}
+.report-body li{font-size:14px;color:#cbd5e1;margin-bottom:5px;line-height:1.6;margin-left:20px}
+.report-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.report-body th{background:#1e1e4a;color:#818cf8;padding:9px 12px;text-align:left;font-weight:700}
+.report-body td{padding:8px 12px;border-bottom:1px solid var(--border);color:#cbd5e1}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.report-body strong{color:#e2e8f0;font-weight:700}
+
+/* ── ERREUR ── */
+.error-box{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);border-radius:12px;
+  padding:20px 24px;margin:20px 0;text-align:center}
+.error-box p{color:#fca5a5;font-size:14px;margin-bottom:12px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .form-grid{grid-template-columns:1fr}
+  .plans-grid{grid-template-columns:1fr}
+  .form-card,.report-card{padding:24px 18px}
+  .site-header{padding:12px 18px}
+  .powered-badge{display:none}
+  .paywall-header,.paywall-title,.paywall-meta,.plans-section{padding-left:18px;padding-right:18px}
+  .preview-blur-wrap{margin:0 10px}
+}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="vertel-brand">
+    <div class="vertel-logo">V</div>
+    <span class="vertel-name">Vertel AI</span>
+  </div>
+  <div class="powered-badge">Propulsé par la technologie <span>MarketPro AI</span></div>
+</header>
+
+<!-- ══ HERO ════════════════════════════════════════════════════════════════ -->
+<div class="hero reveal">
+  <div class="hero-eyebrow"><div class="hero-dot"></div>Analyse de marché par Intelligence Artificielle</div>
+  <h1>Votre étude de marché<br/><span class="grad">professionnelle</span><br/>en 2 minutes</h1>
+  <p class="hero-sub">Renseignez votre projet. Notre IA génère une analyse complète de 25 à 30 pages — qualité cabinet de conseil.</p>
+</div>
+
+<!-- ══ FORMULAIRE ══════════════════════════════════════════════════════════ -->
+<div class="main-wrap" id="form-section">
+  <div class="form-card reveal">
+    <div class="section-title">Structure & Secteur</div>
+    <div class="form-grid">
+      <div class="field form-full">
+        <label>Type de structure juridique</label>
+        <div class="chips" id="chips-structure">
+          <div class="chip" data-val="independant" onclick="selectChip(this,'structure')">Entreprise individuelle</div>
+          <div class="chip" data-val="sarl" onclick="selectChip(this,'structure')">SARL / EURL</div>
+          <div class="chip" data-val="sas" onclick="selectChip(this,'structure')">SAS / SASU</div>
+          <div class="chip" data-val="franchise" onclick="selectChip(this,'structure')">Franchise</div>
+          <div class="chip" data-val="reprise" onclick="selectChip(this,'structure')">Reprise d'entreprise</div>
+        </div>
+      </div>
+      <div class="field form-full">
+        <label>Secteur d'activité</label>
+        <select id="sector">
+          <option value="">— Sélectionnez votre secteur —</option>
+          <option>Restauration & Food</option><option>Commerce de détail</option>
+          <option>Services à la personne</option><option>Beauté & Bien-être</option>
+          <option>Santé & Médical</option><option>Artisanat</option>
+          <option>BTP & Rénovation</option><option>Immobilier</option>
+          <option>Conseil & Consulting</option><option>Tech & Numérique</option>
+          <option>Transport & Logistique</option><option>Education & Formation</option>
+          <option>Tourisme & Hôtellerie</option><option>Autre</option>
+        </select>
+      </div>
+    </div>
+    <div class="section-title">Projet & Localisation</div>
+    <div class="form-grid">
+      <div class="field"><label>Nom du projet *</label><input type="text" id="project-name" placeholder="ex : Le Bistrot du Marché"/></div>
+      <div class="field"><label>Ville / Zone d'implantation *</label><input type="text" id="location" placeholder="ex : Bordeaux centre-ville"/></div>
+      <div class="field form-full"><label>Description du concept *</label>
+        <textarea id="description" placeholder="Décrivez votre concept, vos produits/services, votre valeur ajoutée..."></textarea></div>
+      <div class="field form-full"><label>Clientèle cible *</label>
+        <input type="text" id="target" placeholder="ex : Actifs urbains 28-45 ans, CSP+, sensibles au local"/></div>
+    </div>
+    <div class="section-title">Informations complémentaires</div>
+    <div class="form-grid">
+      <div class="field"><label>Budget prévisionnel</label><input type="text" id="budget" placeholder="ex : 80 000 €"/></div>
+      <div class="field"><label>Surface des locaux</label><input type="text" id="surface" placeholder="ex : 120 m²"/></div>
+      <div class="field"><label>Effectif prévu</label><input type="text" id="employees" placeholder="ex : 3 personnes"/></div>
+    </div>
+    <button class="btn-generate" id="btn-generate" onclick="startAnimation()">
+      ⚡ Générer mon analyse de marché
+    </button>
+  </div>
+</div>
+
+<!-- ══ ANIMATION 3 SECONDES ══════════════════════════════════════════════ -->
+<div id="computing-overlay">
+  <div class="computing-inner">
+    <div class="orb-container">
+      <div class="orb-ring orb-ring-1"></div>
+      <div class="orb-ring orb-ring-2"></div>
+      <div class="orb-ring orb-ring-3"></div>
+      <div class="orb-core">🔬</div>
+    </div>
+    <div class="computing-title">Analyse en cours...</div>
+    <div class="computing-subtitle">Vertel AI prépare votre étude</div>
+    <div class="computing-project" id="computing-label"></div>
+    <div class="compute-bar-wrap"><div class="compute-bar-fill" id="compute-bar"></div></div>
+    <div class="compute-steps">
+      <div class="compute-step" id="step-1"><div class="step-icon">○</div>Collecte des données macro-économiques</div>
+      <div class="compute-step" id="step-2"><div class="step-icon">○</div>Analyse de la zone de chalandise</div>
+      <div class="compute-step" id="step-3"><div class="step-icon">○</div>Identification des concurrents</div>
+      <div class="compute-step" id="step-4"><div class="step-icon">○</div>Modélisation SWOT et marketing</div>
+      <div class="compute-step" id="step-5"><div class="step-icon">○</div>Calcul des prévisions financières</div>
+      <div class="compute-step" id="step-6"><div class="step-icon">○</div>Finalisation du rapport</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAYWALL (après animation) ════════════════════════════════════════ -->
+<div id="paywall-section">
+  <div class="paywall-card">
+    <div class="paywall-header">
+      <div class="success-badge"><div class="success-dot"></div>Analyse terminée avec succès</div>
+      <div style="font-size:12px;color:var(--muted)">⏱ <span id="gen-time">--</span></div>
+    </div>
+    <div class="paywall-title" id="paywall-title">Votre étude de marché est prête</div>
+    <div class="paywall-meta">25-30 pages · Données 2026 · Score de faisabilité /10</div>
+
+    <div class="preview-blur-wrap">
+      <div class="preview-blur-content">
+        <h3>1. Résumé Exécutif</h3>
+        <p>Le projet présente un potentiel de marché estimé entre 280 000 € et 420 000 € sur la zone primaire. L'analyse PESTEL révèle 4 opportunités majeures et 2 risques prioritaires à mitiger...</p>
+        <h3>4. Zone de Chalandise</h3>
+        <table><tr><th>Zone</th><th>Population</th><th>CSP+</th><th>Potentiel/mois</th></tr>
+          <tr><td>Primaire (0-5 min)</td><td>4 200 hab.</td><td>43%</td><td>380 clients</td></tr>
+          <tr><td>Secondaire (5-15 min)</td><td>15 800 hab.</td><td>37%</td><td>210 clients</td></tr>
+          <tr><td>Tertiaire (15-30 min)</td><td>48 000 hab.</td><td>31%</td><td>95 clients</td></tr>
+        </table>
+        <h3>10. Prévisions Financières</h3>
+        <table><tr><th>Indicateur</th><th>An 1</th><th>An 2</th><th>An 3</th></tr>
+          <tr><td>CA prévisionnel</td><td>185 000 €</td><td>265 000 €</td><td>340 000 €</td></tr>
+          <tr><td>Marge brute</td><td>68%</td><td>71%</td><td>73%</td></tr>
+          <tr><td>Score faisabilité</td><td colspan="3" style="color:#a78bfa;font-weight:700">7,5 / 10 — Projet viable</td></tr>
+        </table>
+      </div>
+      <div class="preview-blur-overlay">
+        <div class="lock-msg">🔒 Débloquez votre rapport complet</div>
+        <div class="lock-sub">Sélectionnez votre format d'accès ci-dessous</div>
+      </div>
+    </div>
+
+    <div class="plans-section">
+      <div class="plans-divider">Choisissez votre format</div>
+      <div class="plans-grid">
+        <div class="plan-btn starter" onclick="redirectToStripe('sommaire')">
+          <div class="plan-badge">Achat unique</div>
+          <div class="plan-name">Sommaire Exécutif</div>
+          <div class="plan-price">2 €</div>
+          <div class="plan-desc">Résumé exécutif + score de faisabilité /10</div>
+          <span class="plan-arrow">→</span>
+        </div>
+        <div class="plan-btn pro" onclick="redirectToStripe('rapport')">
+          <div class="recommended-tag">⭐ Recommandé</div>
+          <div class="plan-badge">Rapport complet</div>
+          <div class="plan-name">Étude Complète PDF</div>
+          <div class="plan-price">500 €</div>
+          <div class="plan-desc">25-30 pages · 11 sections · Export PDF pro</div>
+          <span class="plan-arrow">→</span>
+        </div>
+        <div class="plan-btn cci" onclick="redirectToStripe('cci')">
+          <div class="plan-badge">Abonnement</div>
+          <div class="plan-name">Partenariat CCI / BGE</div>
+          <div class="plan-price">700 €<span class="plan-period">/mois</span></div>
+          <div class="plan-desc">5 études/mois · 3 conseillers · Support dédié</div>
+          <span class="plan-arrow">→</span>
+        </div>
+        <div class="plan-btn cabinet" onclick="redirectToStripe('cabinet')">
+          <div class="plan-badge">Partenariat</div>
+          <div class="plan-name">Cabinet Expert-Comptable</div>
+          <div class="plan-price">1 500 €<span class="plan-period">/mois</span></div>
+          <div class="plan-desc">Illimité · Marque blanche · API · 5 comptes</div>
+          <span class="plan-arrow">→</span>
+        </div>
+      </div>
+      <div class="plans-footer">
+        <span>💳 Stripe sécurisé</span>·<span>🔒 SSL</span>·<span>📄 Facture TVA</span>·<span>✅ Remboursé 7 jours</span>
+      </div>
+      <div class="btn-restart" onclick="restartForm()">← Modifier mon projet</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ÉCRAN GÉNÉRATION RÉELLE (post-paiement) ═══════════════════════════ -->
+<div id="generating-section">
+  <div class="generating-inner">
+    <div class="orb-container">
+      <div class="orb-ring orb-ring-1"></div>
+      <div class="orb-ring orb-ring-2"></div>
+      <div class="orb-ring orb-ring-3"></div>
+      <div class="orb-core">📊</div>
+    </div>
+    <div class="generating-title">Génération de votre étude...</div>
+    <div class="generating-sub">Paiement confirmé ✓ — Rédaction en cours</div>
+    <div class="generating-project" id="generating-project"></div>
+    <div class="gen-bar-wrap"><div class="gen-bar-fill indeterminate" id="gen-bar"></div></div>
+    <div class="gen-status" id="gen-status">Connexion à l'API Anthropic...</div>
+  </div>
+</div>
+
+<!-- ══ RAPPORT COMPLET ════════════════════════════════════════════════════ -->
+<div id="report-section">
+  <div class="report-card">
+    <div class="report-header">
+      <div class="report-title-block">
+        <h2 id="report-main-title">Étude de Marché</h2>
+        <p id="report-main-meta"></p>
+      </div>
+      <div class="report-actions">
+        <button class="btn-action primary" onclick="copyReport()">📋 Copier</button>
+        <button class="btn-action ghost" onclick="restartForm()">+ Nouvelle étude</button>
+      </div>
+    </div>
+    <div class="report-body" id="report-body"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════════════
+// ⚠️  REMPLACEZ CETTE URL par l'URL de votre projet Vercel après déploiement
+//     Exemple : https://vertel-api.vercel.app
+// ══════════════════════════════════════════════════════════════════════════════
+const VERCEL_URL = 'https://VOTRE-PROJET.vercel.app';
+
+// ── État global ───────────────────────────────────────────────────────────────
+const chipState = {};
+let currentForm   = null;
+let currentReport = '';
+let animStartTime = 0;
+
+// ── Chips ─────────────────────────────────────────────────────────────────────
+function selectChip(el, group) {
+  document.querySelectorAll(`#chips-${group} .chip`).forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  chipState[group] = el.dataset.val;
+}
+
+// ── Lecture du formulaire ─────────────────────────────────────────────────────
+function getForm() {
+  return {
+    structure:   chipState['structure'] || '',
+    sector:      document.getElementById('sector').value,
+    projectName: document.getElementById('project-name').value.trim(),
+    location:    document.getElementById('location').value.trim(),
+    description: document.getElementById('description').value.trim(),
+    target:      document.getElementById('target').value.trim(),
+    budget:      document.getElementById('budget').value.trim(),
+    surface:     document.getElementById('surface').value.trim(),
+    employees:   document.getElementById('employees').value.trim(),
+  };
+}
+
+function isValid(f) {
+  return f.projectName && f.location && f.description && f.target;
+}
+
+function highlightErrors(f) {
+  const map = { projectName:'project-name', location:'location', description:'description', target:'target' };
+  Object.entries(map).forEach(([key, id]) => {
+    if (!f[key]) {
+      const el = document.getElementById(id);
+      el.style.borderColor = '#dc2626';
+      el.style.boxShadow   = '0 0 0 3px rgba(220,38,38,.2)';
+      setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2500);
+    }
+  });
+}
+
+// ── Animation 3 secondes (étape 1) ───────────────────────────────────────────
+function startAnimation() {
+  const form = getForm();
+  if (!isValid(form)) { highlightErrors(form); return; }
+
+  currentForm   = form;
+  animStartTime = Date.now();
+
+  // Sauvegarder le formulaire pour après le paiement
+  sessionStorage.setItem('vertel_form', JSON.stringify(form));
+
+  // Préparer l'animation
+  document.getElementById('computing-label').textContent =
+    `📊 ${form.projectName} · ${form.sector || 'Votre secteur'} · ${form.location}`;
+  document.getElementById('loc-label') && (document.getElementById('loc-label').textContent = form.location);
+
+  // Réinitialiser les steps
+  for (let i = 1; i <= 6; i++) {
+    const s = document.getElementById(`step-${i}`);
+    s.classList.remove('active','done');
+    s.querySelector('.step-icon').textContent = '○';
+  }
+
+  // Barre de progression
+  const bar = document.getElementById('compute-bar');
+  bar.style.width = '0%';
+
+  // Afficher l'overlay
+  document.getElementById('form-section').style.display  = 'none';
+  document.getElementById('computing-overlay').classList.add('active');
+  document.getElementById('paywall-section').classList.remove('active');
+
+  // Animer les steps
+  const timings = [0, 400, 900, 1400, 1900, 2400];
+  timings.forEach((delay, idx) => {
+    setTimeout(() => {
+      if (idx > 0) {
+        const prev = document.getElementById(`step-${idx}`);
+        prev.classList.remove('active'); prev.classList.add('done');
+        prev.querySelector('.step-icon').textContent = '✓';
+      }
+      const cur = document.getElementById(`step-${idx + 1}`);
+      if (cur) cur.classList.add('active');
+    }, delay);
+  });
+  setTimeout(() => {
+    const last = document.getElementById('step-6');
+    last.classList.remove('active'); last.classList.add('done');
+    last.querySelector('.step-icon').textContent = '✓';
+  }, 2900);
+
+  // Animer la barre
+  let pct = 0;
+  const barInterval = setInterval(() => {
+    pct = Math.min(pct + 2, 95);
+    bar.style.width = pct + '%';
+    if (pct >= 95) clearInterval(barInterval);
+  }, 60);
+
+  // Après 3,2 secondes → afficher le paywall
+  setTimeout(() => {
+    bar.style.width = '100%';
+    clearInterval(barInterval);
+    document.getElementById('computing-overlay').classList.remove('active');
+    showPaywall(form);
+  }, 3200);
+}
+
+// ── Afficher le paywall ───────────────────────────────────────────────────────
+function showPaywall(form) {
+  const elapsed = ((Date.now() - animStartTime) / 1000).toFixed(1);
+  document.getElementById('gen-time').textContent    = `Prête en ${elapsed}s`;
+  document.getElementById('paywall-title').textContent = `Étude — ${form.projectName}`;
+  document.getElementById('paywall-section').classList.add('active');
+  document.getElementById('paywall-section').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ── Redirection vers Stripe via Vercel ────────────────────────────────────────
+async function redirectToStripe(plan) {
+  const form = currentForm || JSON.parse(sessionStorage.getItem('vertel_form') || '{}');
+
+  // Afficher un loader sur le bouton cliqué
+  const btns = document.querySelectorAll('.plan-btn');
+  btns.forEach(b => b.style.opacity = '.5');
+
+  try {
+    const response = await fetch(`${VERCEL_URL}/api/checkout`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ plan, form }),
+    });
+
+    if (!response.ok) throw new Error('Erreur serveur');
+
+    const { url } = await response.json();
+
+    // Rediriger vers Stripe Checkout
+    window.location.href = url;
+
+  } catch (err) {
+    console.error('Erreur checkout:', err);
+    btns.forEach(b => b.style.opacity = '1');
+    alert('Une erreur est survenue. Veuillez réessayer.');
+  }
+}
+
+// ── Retour depuis Stripe (après paiement) ────────────────────────────────────
+async function handleStripeReturn() {
+  const params    = new URLSearchParams(window.location.search);
+  const sessionId = params.get('session_id');
+  const cancelled = params.get('cancelled');
+
+  // Paiement annulé
+  if (cancelled === 'true') {
+    const savedForm = JSON.parse(sessionStorage.getItem('vertel_form') || 'null');
+    if (savedForm) {
+      currentForm = savedForm;
+      showPaywall(savedForm);
+    } else {
+      restartForm();
+    }
+    return;
+  }
+
+  // Paiement réussi — sessionId présent
+  if (sessionId) {
+    // Nettoyer l'URL (enlever les paramètres Stripe)
+    window.history.replaceState({}, '', window.location.pathname);
+
+    const savedForm = JSON.parse(sessionStorage.getItem('vertel_form') || 'null');
+    currentForm = savedForm;
+
+    // Afficher l'écran de génération
+    document.getElementById('form-section').style.display    = 'none';
+    document.getElementById('paywall-section').classList.remove('active');
+    document.getElementById('generating-section').classList.add('active');
+
+    if (savedForm?.projectName) {
+      document.getElementById('generating-project').textContent =
+        `${savedForm.projectName} · ${savedForm.location}`;
+    }
+
+    // Appeler Vercel pour générer le rapport
+    await generateReport(sessionId, savedForm);
+  }
+}
+
+// ── Générer le rapport après paiement ─────────────────────────────────────────
+async function generateReport(sessionId, form) {
+  const statusEl = document.getElementById('gen-status');
+  const steps = [
+    'Vérification du paiement Stripe...',
+    'Connexion à l\'IA Anthropic...',
+    'Analyse PESTEL et zone de chalandise...',
+    'Rédaction des sections concurrence et SWOT...',
+    'Calcul des prévisions financières...',
+    'Finalisation du rapport complet...',
+  ];
+
+  // Afficher les étapes de génération
+  let stepIdx = 0;
+  const stepTimer = setInterval(() => {
+    if (stepIdx < steps.length) {
+      statusEl.textContent = steps[stepIdx++];
+    }
+  }, 2000);
+
+  try {
+    const response = await fetch(`${VERCEL_URL}/api/generate`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ sessionId, form }),
+    });
+
+    clearInterval(stepTimer);
+
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.error || 'Erreur lors de la génération');
+    }
+
+    const data = await response.json();
+    currentReport = data.report;
+
+    // Masquer l'écran de génération
+    document.getElementById('generating-section').classList.remove('active');
+
+    // Afficher le rapport
+    showReport(data.report, form);
+
+    // Nettoyer le sessionStorage
+    sessionStorage.removeItem('vertel_form');
+
+  } catch (err) {
+    clearInterval(stepTimer);
+    console.error('Erreur génération:', err);
+
+    document.getElementById('generating-section').classList.remove('active');
+
+    // Afficher message d'erreur
+    document.getElementById('report-section').classList.add('active');
+    document.getElementById('report-body').innerHTML = `
+      <div class="error-box">
+        <p>⚠️ Une erreur est survenue lors de la génération : ${err.message}</p>
+        <p style="color:var(--muted);font-size:12px;margin-bottom:12px">
+          Votre paiement a bien été enregistré. Contactez-nous avec votre Session ID : <strong style="color:#a78bfa">${sessionId}</strong>
+        </p>
+        <button class="btn-action ghost" onclick="restartForm()">← Retour à l'accueil</button>
+      </div>
+    `;
+  }
+}
+
+// ── Afficher le rapport complet ───────────────────────────────────────────────
+function showReport(text, form) {
+  document.getElementById('report-main-title').textContent =
+    `Étude de marché — ${form?.projectName || 'Votre projet'}`;
+  document.getElementById('report-main-meta').textContent =
+    `${form?.sector || ''} · ${form?.location || ''} · ${new Date().toLocaleDateString('fr-FR')}`;
+
+  const lines = text.split('\n');
+  let html = '';
+  lines.forEach(line => {
+    if      (line.startsWith('## '))  html += `<h2>${line.replace('## ','')}</h2>`;
+    else if (line.startsWith('### ')) html += `<h3>${line.replace('### ','')}</h3>`;
+    else if (line.match(/^[-*] /))    html += `<li>${line.replace(/^[-*] /,'').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</li>`;
+    else if (line.startsWith('| '))   html += `<p style="font-family:monospace;font-size:12px;color:var(--sub);padding:2px 0">${line}</p>`;
+    else if (line.trim() === '')      html += '<br/>';
+    else html += `<p>${line.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</p>`;
+  });
+
+  document.getElementById('report-body').innerHTML = html;
+  document.getElementById('report-section').classList.add('active');
+  document.getElementById('report-section').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function copyReport() {
+  if (currentReport) {
+    navigator.clipboard?.writeText(currentReport)
+      .then(() => alert('Rapport copié dans le presse-papier !'));
+  }
+}
+
+function restartForm() {
+  document.getElementById('paywall-section').classList.remove('active');
+  document.getElementById('report-section').classList.remove('active');
+  document.getElementById('generating-section').classList.remove('active');
+  document.getElementById('form-section').style.display = 'block';
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// ── Initialisation ────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  // Gérer le retour depuis Stripe
+  handleStripeReturn();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>
